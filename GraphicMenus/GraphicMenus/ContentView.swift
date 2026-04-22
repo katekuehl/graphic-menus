@@ -15,11 +15,11 @@ struct ContentView: View {
                     // Hero icon
                     ZStack {
                         Circle()
-                            .fill(.accent.opacity(0.12))
+                            .fill(Color.accentColor.opacity(0.12))
                             .frame(width: 120, height: 120)
                         Image(systemName: "menucard.fill")
                             .font(.system(size: 52))
-                            .foregroundStyle(.accent)
+                            .foregroundStyle(Color.accentColor)
                     }
 
                     Spacer().frame(height: 28)
