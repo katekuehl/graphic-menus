@@ -1,3 +1,10 @@
+//
+//  GraphicMenusApp.swift
+//  GraphicMenus
+//
+//  Created by Kate Kuehl on 4/21/26.
+//
+
 import SwiftUI
 
 @main
