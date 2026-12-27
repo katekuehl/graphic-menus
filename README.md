@@ -23,6 +23,14 @@ You need a Mac with a version of Xcode that supports iOS 26.2, the app's minimum
 2. Choose your own team under **Signing & Capabilities**.
 3. Run it on an iPhone. The Simulator has no camera, so it shows "Camera unavailable".
 
+## Check the code style
+
+```bash
+xcrun swift-format lint --strict --recursive GraphicMenus
+```
+
+To fix most problems automatically, run `xcrun swift-format format --in-place --recursive GraphicMenus`.
+
 ## Code
 
 Built with SwiftUI and AVFoundation, with no third-party packages.

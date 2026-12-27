@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: xcodebuild -version
+      - name: Lint
+        run: xcrun swift-format lint --strict --recursive GraphicMenus
       # Builds the app and its tests without running them: the tests are still
       # Xcode's blank templates.
       - name: Build

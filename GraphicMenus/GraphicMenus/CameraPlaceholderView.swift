@@ -1,6 +1,6 @@
-import SwiftUI
 import AVFoundation
 import Combine
+import SwiftUI
 
 struct CameraPlaceholderView: View {
     @StateObject private var camera = CameraSessionModel()
@@ -130,8 +130,7 @@ final class CameraSessionModel: NSObject, ObservableObject {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: await configure()
         case .notDetermined:
-            if await AVCaptureDevice.requestAccess(for: .video) { await configure() }
-            else { status = .unauthorized }
+            if await AVCaptureDevice.requestAccess(for: .video) { await configure() } else { status = .unauthorized }
         default: status = .unauthorized
         }
     }
@@ -142,7 +141,8 @@ final class CameraSessionModel: NSObject, ObservableObject {
 
     private func configure() async {
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-              let input = try? AVCaptureDeviceInput(device: device) else {
+            let input = try? AVCaptureDeviceInput(device: device)
+        else {
             status = .unavailable
             return
         }
@@ -158,11 +158,14 @@ final class CameraSessionModel: NSObject, ObservableObject {
 }
 
 extension CameraSessionModel: AVCapturePhotoCaptureDelegate {
-    nonisolated func photoOutput(_ output: AVCapturePhotoOutput,
-                                 didFinishProcessingPhoto photo: AVCapturePhoto,
-                                 error: Error?) {
+    nonisolated func photoOutput(
+        _ output: AVCapturePhotoOutput,
+        didFinishProcessingPhoto photo: AVCapturePhoto,
+        error: Error?
+    ) {
         guard let data = photo.fileDataRepresentation(),
-              let image = UIImage(data: data) else { return }
+            let image = UIImage(data: data)
+        else { return }
         Task { @MainActor in self.capturedPhoto = image }
     }
 }
