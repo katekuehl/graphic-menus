@@ -2,6 +2,8 @@
 
 An iPhone app idea: point your camera at a restaurant menu and see a photo of every dish.
 
+<img src="docs/screenshot.png" width="230" alt="The home screen, with a Scan a Menu button">
+
 ## Status
 
 Early prototype, started in April 2026.
