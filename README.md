@@ -45,3 +45,7 @@ Built with SwiftUI and AVFoundation, with no third-party packages.
 1. Bring the text recognition and dish parsing back into the current project.
 2. Send the captured photo through them and list the dishes found.
 3. Add the photo search. It needs a Google API key, which should stay out of the repo.
+
+## License
+
+[MIT](LICENSE)
